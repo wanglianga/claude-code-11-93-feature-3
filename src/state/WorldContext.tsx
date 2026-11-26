@@ -1,6 +1,6 @@
 // 全局快照：IndexedDB → React 上下文；任何领域动作完成后通过 bus 触发刷新
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { isSeeded, loadSnapshot, resetAndSeed, type Snapshot } from '../lib/db';
+import { isSeeded, ensureAppealData, loadSnapshot, resetAndSeed, type Snapshot } from '../lib/db';
 import { bus } from '../lib/actions';
 
 const WorldCtx = createContext<{ snap: Snapshot | null; refresh: () => Promise<void> }>({
@@ -19,6 +19,7 @@ export function WorldProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     (async () => {
       if (!(await isSeeded())) await resetAndSeed();
+      await ensureAppealData();
       await refresh();
     })();
     const onChange = () => void refresh();

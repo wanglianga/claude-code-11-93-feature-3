@@ -11,6 +11,7 @@ import { runPlanInWorker } from '../lib/plannerClient';
 import type { PlanResult } from '../lib/planner';
 import { MapView } from './MapView';
 import { PlanCompare } from './PlanCompare';
+import { MakeupTasksPanel } from './MakeupTasksPanel';
 import { EventLogPanel, StationBadge, VersionTracePanel, VEHICLE_COLORS } from './Shared';
 import { BRIDGE_CLOSE_TO } from '../lib/seed';
 
@@ -151,6 +152,8 @@ export function DispatcherView({ snap, account }: { snap: Snapshot; account: Acc
           </button>
           {unfinishedCount === 0 && <div className="ok small">全部站点已履约，无需重排。</div>}
         </div>
+
+        <MakeupTasksPanel snap={snap} account={account} />
 
         <div className="panel demo">
           <h3>演示与验证（一键注入题目输入）</h3>

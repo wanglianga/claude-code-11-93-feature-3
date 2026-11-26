@@ -8,9 +8,12 @@ import { Login } from './components/Login';
 import { DispatcherView } from './components/DispatcherView';
 import { DriverView } from './components/DriverView';
 import { CsView } from './components/CsView';
+import { AppealView } from './components/AppealView';
 
 const SESSION_KEY = 'sw-session';
-const ROLE_NAME: Record<string, string> = { dispatcher: '调度员', driver: '司机', cs: '客服' };
+const ROLE_NAME: Record<string, string> = {
+  dispatcher: '调度员', driver: '司机', cs: '客服', leader: '班组长', supervisor: '主管',
+};
 
 function Shell() {
   const { snap } = useWorld();
@@ -30,6 +33,9 @@ function Shell() {
 
   if (!account) return <Login onLogin={setAccount} />;
   if (!snap) return <div className="loading">正在从 IndexedDB 加载数据…</div>;
+
+  // 班组长 / 主管进入申诉复核工作台
+  const showAppealOnly = account.role === 'leader' || account.role === 'supervisor';
 
   return (
     <div className="app">
@@ -52,6 +58,7 @@ function Shell() {
         {account.role === 'dispatcher' && <DispatcherView snap={snap} account={account} />}
         {account.role === 'driver' && <DriverView snap={snap} account={account} />}
         {account.role === 'cs' && <CsView snap={snap} account={account} />}
+        {showAppealOnly && <div style={{ padding: '14px 18px' }}><AppealView snap={snap} account={account} /></div>}
       </main>
     </div>
   );

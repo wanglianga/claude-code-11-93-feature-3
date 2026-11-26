@@ -14,6 +14,8 @@ export const ACCOUNTS: Account[] = [
   { id: 'D01', username: 'driver1', password: 'drv123', name: '老王', role: 'driver', vehicleId: 'T1' },
   { id: 'D02', username: 'driver2', password: 'drv123', name: '小李', role: 'driver', vehicleId: 'T2' },
   { id: 'U-CS', username: 'service', password: 'svc123', name: '陈客服', role: 'cs' },
+  { id: 'U-LEAD', username: 'leader', password: 'lead123', name: '孙班长', role: 'leader' },
+  { id: 'U-SUP', username: 'supervisor', password: 'sup123', name: '周主管', role: 'supervisor' },
 ];
 
 export const NODES: NodeDef[] = [
